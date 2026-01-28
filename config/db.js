@@ -1,20 +1,17 @@
 const mongoose = require("mongoose");
 
-// MongoDB Atlas connection URL
-mongoose.connect(
-    "mongodb+srv://bansivataliya:Bansi2706@cluster.uauzkm6.mongodb.net/?appName=Cluster"
-);
+mongoose.connect("mongodb://127.0.0.1:27017/node_final_project");
 
 const db = mongoose.connection;
 
 // If error occurs
 db.on("error", (err) => {
-  console.log("Database connection error:", err);
+  console.log("❌ MongoDB connection error:", err);
 });
 
 // When successfully connected
-db.once("connected", () => {
-  console.log("MongoDB Atlas connected successfully");
+db.once("open", () => {
+  console.log("✅ MongoDB connected successfully (Local)");
 });
 
-module.exports = { db };
+module.exports = db;

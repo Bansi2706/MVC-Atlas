@@ -10,11 +10,11 @@ route.patch("/update/:id", update)
 route.delete("/delete/:id", remove)
 route.get("/user",Home)
 
-route.get("/" ,newAuth,index)
 route.get("/signup", signup)
 route.get("/login", getLogin)
 route.post("/login", passport.authenticate("local",
     {failureRedirect:"/login",
+    failureFlash: "WRONG CREDENTIALS",
      successRedirect:"/"
     })
    );

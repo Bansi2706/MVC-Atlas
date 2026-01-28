@@ -1,4 +1,4 @@
-const { user } = require("../Models/UserSchema");
+const User = require("../Models/UserSchema");
 const LocalStrategy = require("passport-local").Strategy;
 
 const LocalAuth = (passport) => {
@@ -8,7 +8,7 @@ const LocalAuth = (passport) => {
             { usernameField: "name" }, // 🔥 THIS FIXES LOGIN
             async (name, password, done) => {
                 try {
-                    const result = await user.findOne({ name });
+                    const result = await User.findOne({ name });
 
                     if (!result) {
                         return done(null, false);
@@ -31,7 +31,7 @@ const LocalAuth = (passport) => {
     });
 
     passport.deserializeUser(async (id, done) => {
-        const result = await user.findById(id);
+        const result = await User.findById(id);
         done(null, result);
     });
 };

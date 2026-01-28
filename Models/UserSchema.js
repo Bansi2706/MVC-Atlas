@@ -15,4 +15,4 @@ const userSchema = mongoose.Schema({
     }
 });
 
-module.exports.user = mongoose.models.user || mongoose.model("user", userSchema);
+module.exports = mongoose.model("User", userSchema);
